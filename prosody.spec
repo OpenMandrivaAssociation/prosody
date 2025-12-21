@@ -15,6 +15,11 @@ Requires:   lua-sec
 Requires:   lua-socket
 Requires:   lua-expat
 Requires:   lua-filesystem
+BuildRequires:	autoconf
+BuildRequires:	automake
+BuildRequires:	libtool-base
+BuildRequires:	slibtool
+BuildRequires:	make
 BuildRequires: lua-devel openssl-devel idn-devel
 Source0:    http://prosody.im/downloads/source/%{name}-%{version}.tar.gz
 Source1:    %{name}.init
