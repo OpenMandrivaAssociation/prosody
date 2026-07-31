@@ -1,8 +1,8 @@
 %define debug_package %{nil}
 
 Name:       prosody
-Version:    0.8.2
-Release:    3
+Version:    13.0.6
+Release:    1
 Summary:    Light Lua Jabber/XMPP server
 URL:        https://prosody.im/
 Group:      System/Servers
