@@ -20,7 +20,7 @@ BuildRequires:	automake
 BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
-BuildRequires: lua-devel openssl-devel idn-devel
+BuildRequires: lua-devel pkgconfig(openssl) idn-devel
 Source0:    http://prosody.im/downloads/source/%{name}-%{version}.tar.gz
 Source1:    %{name}.init
 Source2:    %{name}.sysconfig
