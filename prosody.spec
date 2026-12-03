@@ -36,7 +36,7 @@ prototype new protocols
 %setup -q 
  
 %build
-./configure --with-lua='' --with-lua-include=/usr/include --prefix=/usr
+./configure --with-lua=/usr --with-lua-include=/usr/include --prefix=/usr
 %make
 
 %install
