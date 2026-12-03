@@ -7,10 +7,8 @@ Summary:    Light Lua Jabber/XMPP server
 URL:        https://prosody.im/
 Group:      System/Servers
 License:    MIT
-Requires(pre):  rpm-helper
 Requires(post):	rpm-helper
 Requires(preun):    rpm-helper
-Requires(postun):   rpm-helper
 Requires:   lua-sec
 Requires:   lua-socket
 Requires:   lua-expat
@@ -25,6 +23,7 @@ Source0:    http://prosody.im/downloads/source/%{name}-%{version}.tar.gz
 Source1:    %{name}.init
 Source2:    %{name}.sysconfig
 Source3:    %{name}.config
+Source4:    %{name}.sysusers
 
 %description
 Prosody is an exciting new server for Jabber/XMPP written in Lua. It aims to 
@@ -53,9 +52,7 @@ cat %{SOURCE3} > %{buildroot}%{_sysconfdir}/%{name}/%{name}.cfg.lua
 
 mkdir -p %{buildroot}/%{_localstatedir}/lib/%{name}
 mkdir -p %{buildroot}/%{_var}/run/%{name}/
-
-%pre
-%_pre_useradd %{name} /var/empty /bin/bash
+install -D -m 644 %{SOURCE4} %{buildroot}%{_sysusersdir}/%{name}.conf
 
 %post
 %_post_service %{name}
@@ -63,10 +60,8 @@ mkdir -p %{buildroot}/%{_var}/run/%{name}/
 %preun
 %_preun_service %{name}
 
-%postun 
-%_postun_userdel %{name}
-
 %files
+%{_sysusersdir}/%{name}.conf
 %doc doc/*
 %config(noreplace) %{_sysconfdir}/%{name}/
 %config(noreplace) %{_sysconfdir}/sysconfig/%{name}
