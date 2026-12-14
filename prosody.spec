@@ -1,7 +1,7 @@
 %define debug_package %{nil}
 
 Name:       prosody
-Version:    13.0.6
+Version:    13.0.8
 Release:    1
 Summary:    Light Lua Jabber/XMPP server
 URL:        https://prosody.im/
@@ -32,15 +32,20 @@ flexible system on which to rapidly develop added functionality, or
 prototype new protocols
 
 %prep
-%setup -q 
+%autosetup -p1
+
+%conf
+./configure \
+	--ostype=%{_target_os} \
+	--with-lua=%{_prefix} \
+	--with-lua-include=%{_includedir} \
+	--prefix=%{_prefix}
  
 %build
-./configure --with-lua=/usr --with-lua-include=/usr/include --prefix=/usr
-%make
+%make_build
 
 %install
 %makeinstall_std
-
 
 mkdir -p %{buildroot}%{_initrddir}
 cat %{SOURCE1} > %{buildroot}%{_initrddir}/%{name}
@@ -53,12 +58,6 @@ cat %{SOURCE3} > %{buildroot}%{_sysconfdir}/%{name}/%{name}.cfg.lua
 mkdir -p %{buildroot}/%{_localstatedir}/lib/%{name}
 mkdir -p %{buildroot}/%{_var}/run/%{name}/
 install -D -m 644 %{SOURCE4} %{buildroot}%{_sysusersdir}/%{name}.conf
-
-%post
-%_post_service %{name}
-
-%preun
-%_preun_service %{name}
 
 %files
 %{_sysusersdir}/%{name}.conf
