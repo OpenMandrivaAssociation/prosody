@@ -1,0 +1,21 @@
+[Unit]
+Description=Prosody XMPP server
+Documentation=https://prosody.im/doc
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Prosody 13 writes READY=1 when it is listening, and RELOADING=1 on SIGHUP.
+# -F keeps the process in the foreground. It refuses to run as root.
+Type=notify-reload
+User=prosody
+Group=prosody
+RuntimeDirectory=prosody
+RuntimeDirectoryMode=0750
+RuntimeDirectoryPreserve=yes
+ExecStart=/usr/bin/prosody -F
+Restart=on-failure
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
