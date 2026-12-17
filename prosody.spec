@@ -2,7 +2,7 @@
 
 Name:       prosody
 Version:    13.0.8
-Release:    2
+Release:    3
 Summary:    Light Lua Jabber/XMPP server
 URL:        https://prosody.im/
 Group:      System/Servers

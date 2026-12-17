@@ -10,12 +10,49 @@ Wants=network-online.target
 Type=notify-reload
 User=prosody
 Group=prosody
-RuntimeDirectory=prosody
-RuntimeDirectoryMode=0750
-RuntimeDirectoryPreserve=yes
 ExecStart=/usr/bin/prosody -F
 Restart=on-failure
 LimitNOFILE=65535
+
+# Directories created for this service are writable. /etc/prosody stays
+# read-only: the daemon reads its config and certificates there.
+StateDirectory=prosody
+StateDirectoryMode=0700
+RuntimeDirectory=prosody
+RuntimeDirectoryMode=0750
+RuntimeDirectoryPreserve=yes
+
+# Optional local services a configured storage or auth backend may use.
+ReadWritePaths=-/run/mysqld
+ReadWritePaths=-/run/postgresql
+ReadWritePaths=-/run/ldapi -/run/openldap
+
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+RestrictNamespaces=true
+
+# Filesystem
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+
+# Kernel/system protection
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+
+# Privilege escalation. Default ports 5222 and 5269 are unprivileged.
+NoNewPrivileges=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
 
 [Install]
 WantedBy=multi-user.target
