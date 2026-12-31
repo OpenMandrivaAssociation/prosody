@@ -2,7 +2,7 @@
 
 Name:       prosody
 Version:    13.0.8
-Release:    3
+Release:    4
 Summary:    Light Lua Jabber/XMPP server
 URL:        https://prosody.im/
 Group:      System/Servers
@@ -13,8 +13,6 @@ Requires:   lua-expat
 Requires:   lua-filesystem
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	libtool-base
-BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires: lua-devel pkgconfig(openssl) pkgconfig(icu-uc) idn-devel
 Source0:    http://prosody.im/downloads/source/%{name}-%{version}.tar.gz
