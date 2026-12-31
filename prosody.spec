@@ -14,7 +14,9 @@ Requires:   lua-filesystem
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	make
+BuildRequires: lua
 BuildRequires: lua-devel pkgconfig(openssl) pkgconfig(icu-uc) idn-devel
+Source100: prosody.rpmlintrc
 Source0:    http://prosody.im/downloads/source/%{name}-%{version}.tar.gz
 Source1:    %{name}.service
 Source2:    %{name}.config
@@ -29,11 +31,15 @@ prototype new protocols
 
 %prep
 %autosetup -p1
+# configure only accepts Lua 5.2 through 5.4 in _VERSION.
+sed -i 's/5%\.\[234\]/5%.[2-5]/' configure
 
 %conf
 ./configure \
 	--ostype=%{_target_os} \
 	--with-lua=%{_prefix} \
+	--with-lua-bin=%{_bindir} \
+	--lua-suffix=5.5 \
 	--with-lua-include=%{_includedir} \
 	--prefix=%{_prefix}
  

@@ -1,0 +1,2 @@
+setBadness("hardcoded-library-path", 0)
+setBadness("unused-rpmlintrc-filter", 0)
