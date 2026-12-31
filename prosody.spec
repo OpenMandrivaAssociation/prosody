@@ -33,6 +33,8 @@ prototype new protocols
 %autosetup -p1
 # configure only accepts Lua 5.2 through 5.4 in _VERSION.
 sed -i 's/5%\.\[234\]/5%.[2-5]/' configure
+# Lua 5.5 spells the version as LUA_VERSION_MINOR_N, not as a 50x literal.
+sed -i 's|^   header_version=.*LUA_VERSION_NUM.*|   header_version=$(sed -n '\''s/^#define LUA_VERSION_MINOR_N[[:space:]]*\\([0-9][0-9]*\\).*/5.\\1/p'\'' "$lua_h")|' configure
 
 %conf
 ./configure \
